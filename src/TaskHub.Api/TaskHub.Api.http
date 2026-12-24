@@ -1,0 +1,11 @@
+@TaskHub.Api_HostAddress = http://localhost:5003
+
+GET {{TaskHub.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{TaskHub.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TaskHub.Api/TaskHub.Api.csproj" />
+  </Folder>
+</Solution>
