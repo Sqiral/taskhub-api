@@ -2,6 +2,7 @@
 using System.Collections.ObjectModel;
 using TaskHub.Api.Application.Interfaces.Services;
 using TaskHub.Api.Domain.Entities;
+using TaskHub.Api.Application.Dtos;
 
 namespace TaskHub.Api.Controllers
 {
@@ -35,7 +36,7 @@ namespace TaskHub.Api.Controllers
         }
 
         [HttpPost("tasks")]
-        public async Task<ActionResult> AddAsync([FromBody] TaskItem task)
+        public async Task<ActionResult> AddAsync([FromBody] RequestTaskDto task)
         {
             var createdTask = await _service.AddAsync(task);
 
@@ -51,12 +52,12 @@ namespace TaskHub.Api.Controllers
             return NoContent();
         }
 
-        [HttpPut("tasks")]
-        public async Task<ActionResult> UpdateAsync([FromBody] TaskItem task)
+        [HttpPut("tasks/{id}")]
+        public async Task<ActionResult> UpdateAsync([FromRoute] int id, [FromBody] UpdateTaskDto task)
         {
-            await _service.UpdateAsync(task);
+            var updated = await _service.UpdateAsync(id, task);
 
-            return NoContent();
+            return updated ? NoContent() : NotFound();
         }
 
     }

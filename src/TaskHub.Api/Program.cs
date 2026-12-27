@@ -5,7 +5,7 @@ using TaskHub.Api.Application.Interfaces.Repositories;
 using TaskHub.Api.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
 using TaskHub.Api.Infrastructure.Persistence.Repositories;
-using Microsoft.OpenApi;
+using TaskHub.Api.Application.Validators;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -13,6 +13,7 @@ builder.Services.AddOpenApi();
 builder.Services.AddScoped<ITaskService, TaskService>();
 builder.Services.AddScoped<ITaskRepository, TaskRepository>();
 builder.Services.AddControllers();
+builder.Services.AddApplicationValidators();
 
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 

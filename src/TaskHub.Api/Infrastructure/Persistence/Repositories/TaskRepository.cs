@@ -23,9 +23,9 @@ namespace TaskHub.Api.Infrastructure.Persistence.Repositories
             return task;
         }
 
-        public async Task<IReadOnlyCollection<TaskItem>> GetAllAsync()
+        public async Task<List<TaskItem>> GetAllAsync()
         {
-            return _dbContext.Tasks.ToList().AsReadOnly();
+            return _dbContext.Tasks.ToList();
         }
 
         public async Task<TaskItem?> GetByIdAsync(int id)
@@ -48,7 +48,7 @@ namespace TaskHub.Api.Infrastructure.Persistence.Repositories
 
         public async Task UpdateAsync(TaskItem task)
         {
-            _dbContext.Tasks.Update(task);
+            var entry = _dbContext.Tasks.Update(task);
 
             await _dbContext.SaveChangesAsync();
         }
